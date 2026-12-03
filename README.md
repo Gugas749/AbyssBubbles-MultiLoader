@@ -1,4 +1,4 @@
-<p align="center"><img src="./icon.png" alt="Logo" width="300"></p>
+<p align="center"><img src="./.idea/icon.png" alt="Logo" width="300"></p>
 <h1 align="center">AbyssBubbles  <br>
 	<a><img src="https://img.shields.io/badge/Loader-NeoForge%201.21.1-1976d2?style=flat-square&color=orange&logo=curseforge&labelColor=0d1117" alt="NeoForge 1.21.1"></a>
 	<a><img src="https://img.shields.io/badge/Loader-Forge%201.20.1-1976d2?style=flat-square&color=orange&logo=curseforge&labelColor=0d1117" alt="Forge 1.20.1"></a>

@@ -1,0 +1,18 @@
+# Gradle
+.gradle/
+build/
+buildSrc/.gradle/
+buildSrc/build/
+*/build/
+*/.gradle/
+
+# IDE
+.idea/
+*.iml
+out/
+
+# Dev runs
+runs/
+run/
+*/runs/
+*/run/

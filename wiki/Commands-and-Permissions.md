@@ -70,6 +70,8 @@ the screen are only saved for players with vanilla OP level 2 or higher. Everyon
 
 ## Messages
 
+<img src="images/commands-chat.png" alt="AbyssBubbles messages in chat" width="500">
+
 | Key | English |
 |---|---|
 | `abyssbubbles.command.usage_granted` | Your chat bubble has been enabled. |

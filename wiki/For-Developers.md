@@ -66,7 +66,7 @@ Colors travel as three floats (r, g, b, 0–1); text color as an RGB `int`.
 | Data | Class | Where |
 |---|---|---|
 | Permissions | `commands.BubblePermissionManager` (`SavedData`) | `<world>/data/abyssbubbles_perms.dat`: string lists `usage` and `config` of UUIDs |
-| Player style | `data.BubbleConfigAttachment` (codec: `bg_color`, `border_color`, `text_color`, `hide_nametag`, `offset`, `spacing`) | NeoForge: attachment `abyssbubbles:bubble_config`. Forge: persistent NBT key `abyssbubbles_config`. |
+| Player style | `data.BubbleStyle` (codec: `bg_color`, `border_color`, `text_color`, `hide_nametag`, `offset`, `spacing`) | NeoForge: attachment `abyssbubbles:bubble_config`. Forge: persistent NBT key `abyssbubbles_config`. |
 
 Read and write styles on the server with `BubbleConfigStorage.get(player)` / `set(player, config)`; `set` also
 syncs the new style to the player and everyone tracking them.
@@ -97,13 +97,13 @@ if (!perms.hasUsage(player.getUUID())) {
 **Give a player a style:**
 
 ```java
-import com.gugas749.abyssbubbles.data.BubbleConfigAttachment;
+import com.gugas749.abyssbubbles.data.BubbleStyle;
 import com.gugas749.abyssbubbles.data.BubbleConfigStorage;
 import com.gugas749.abyssbubbles.util.Color;
 
-BubbleConfigAttachment style = BubbleConfigStorage.get(player);
-style.setBgColor(Color.hexToRGB("2A1440"));
-style.setBorderColor(Color.hexToRGB("9B59FF"));
+BubbleStyle style = BubbleConfigStorage.get(player);
+style.setBgColor(Color.fromRgb(0x2A1440));
+style.setBorderColor(Color.fromRgb(0x9B59FF));
 style.setTextColor(0xF0E6FF);
 BubbleConfigStorage.set(player, style);    // saves and syncs
 ```

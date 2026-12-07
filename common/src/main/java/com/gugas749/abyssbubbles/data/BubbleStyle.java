@@ -9,7 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  * One player's bubble style. Saved with the player (see IPlayerDataHelper) and synced to clients
  * (see BubbleConfigStorage). The codec field names are the save format: don't rename them.
  */
-public class BubbleConfigAttachment {
+public class BubbleStyle {
 
     /** Allowed ranges, shared by the settings screen and the server-side check. Units: tenths of a block / GUI pixels. */
     public static final double OFFSET_MIN = -2.0, OFFSET_MAX = 50.0;
@@ -19,15 +19,15 @@ public class BubbleConfigAttachment {
     public static final Color DEFAULT_BORDER = new Color(0.0F, 0.0F, 0.0F);
     public static final int DEFAULT_TEXT = 0x000000;
 
-    public static final Codec<BubbleConfigAttachment> CODEC = RecordCodecBuilder.create(
+    public static final Codec<BubbleStyle> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                    Color.CODEC.fieldOf("bg_color").forGetter(BubbleConfigAttachment::getBgColor),
-                    Color.CODEC.fieldOf("border_color").forGetter(BubbleConfigAttachment::getBorderColor),
-                    Codec.INT.fieldOf("text_color").forGetter(BubbleConfigAttachment::getTextColor),
-                    Codec.BOOL.fieldOf("hide_nametag").forGetter(BubbleConfigAttachment::isHideNametag),
-                    Codec.DOUBLE.fieldOf("offset").forGetter(BubbleConfigAttachment::getOffset),
-                    Codec.DOUBLE.fieldOf("spacing").forGetter(BubbleConfigAttachment::getSpacing)
-            ).apply(instance, BubbleConfigAttachment::new)
+                    Color.CODEC.fieldOf("bg_color").forGetter(BubbleStyle::getBgColor),
+                    Color.CODEC.fieldOf("border_color").forGetter(BubbleStyle::getBorderColor),
+                    Codec.INT.fieldOf("text_color").forGetter(BubbleStyle::getTextColor),
+                    Codec.BOOL.fieldOf("hide_nametag").forGetter(BubbleStyle::isHideNametag),
+                    Codec.DOUBLE.fieldOf("offset").forGetter(BubbleStyle::getOffset),
+                    Codec.DOUBLE.fieldOf("spacing").forGetter(BubbleStyle::getSpacing)
+            ).apply(instance, BubbleStyle::new)
     );
 
     private Color bgColor;
@@ -37,7 +37,7 @@ public class BubbleConfigAttachment {
     private double offset;
     private double spacing;
 
-    public BubbleConfigAttachment(Color bgColor, Color borderColor, int textColor, boolean hideNametag, double offset, double spacing) {
+    public BubbleStyle(Color bgColor, Color borderColor, int textColor, boolean hideNametag, double offset, double spacing) {
         this.bgColor = bgColor;
         this.borderColor = borderColor;
         this.textColor = textColor;
@@ -50,8 +50,8 @@ public class BubbleConfigAttachment {
      * Default config built from the server config values.
      * Forge and NeoForge both sync SERVER configs to clients on join, so this also works client-side in-game.
      */
-    public static BubbleConfigAttachment createDefault() {
-        return new BubbleConfigAttachment(
+    public static BubbleStyle createDefault() {
+        return new BubbleStyle(
                 DEFAULT_BG,
                 DEFAULT_BORDER,
                 DEFAULT_TEXT,

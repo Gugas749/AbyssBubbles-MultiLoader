@@ -2,13 +2,13 @@ package com.gugas749.abyssbubbles.network;
 
 import com.gugas749.abyssbubbles.AbyssBubblesConfig;
 import com.gugas749.abyssbubbles.commands.BubblePermissionManager;
-import com.gugas749.abyssbubbles.data.BubbleConfigAttachment;
+import com.gugas749.abyssbubbles.data.BubbleStyle;
 import com.gugas749.abyssbubbles.data.BubbleConfigStorage;
 import com.gugas749.abysscore.api.network.AbyssPacketContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-import static com.gugas749.abyssbubbles.data.BubbleConfigAttachment.*;
+import static com.gugas749.abyssbubbles.data.BubbleStyle.*;
 
 public class ServerPayloadHandler {
 
@@ -29,7 +29,7 @@ public class ServerPayloadHandler {
                 return;
             }
 
-            BubbleConfigAttachment data = BubbleConfigStorage.get(player);
+            BubbleStyle data = BubbleConfigStorage.get(player);
             data.setBgColor(packet.bgColor().clamped());
             data.setBorderColor(packet.borderColor().clamped());
             data.setTextColor(packet.textColor() & 0xFFFFFF);

@@ -1,7 +1,6 @@
 package com.gugas749.abyssbubbles.client;
 
-import com.gugas749.abyssbubbles.data.BubbleConfigAttachment;
-import com.gugas749.abyssbubbles.data.BubblesAttachment;
+import com.gugas749.abyssbubbles.data.BubbleStyle;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,21 +14,21 @@ import java.util.UUID;
  */
 public final class ClientBubbleData {
 
-    private static final Map<UUID, BubblesAttachment> BUBBLES = new HashMap<>();
-    private static final Map<UUID, BubbleConfigAttachment> CONFIGS = new HashMap<>();
+    private static final Map<UUID, BubbleStack> BUBBLES = new HashMap<>();
+    private static final Map<UUID, BubbleStyle> CONFIGS = new HashMap<>();
 
     private ClientBubbleData() {}
 
-    public static BubblesAttachment bubbles(UUID player) {
-        return BUBBLES.computeIfAbsent(player, id -> new BubblesAttachment());
+    public static BubbleStack bubbles(UUID player) {
+        return BUBBLES.computeIfAbsent(player, id -> new BubbleStack());
     }
 
-    public static BubbleConfigAttachment config(UUID player) {
+    public static BubbleStyle config(UUID player) {
         // No sync received yet → server defaults (server config is synced to the client on join)
-        return CONFIGS.computeIfAbsent(player, id -> BubbleConfigAttachment.createDefault());
+        return CONFIGS.computeIfAbsent(player, id -> BubbleStyle.createDefault());
     }
 
-    public static void setConfig(UUID player, BubbleConfigAttachment config) {
+    public static void setConfig(UUID player, BubbleStyle config) {
         CONFIGS.put(player, config);
     }
 

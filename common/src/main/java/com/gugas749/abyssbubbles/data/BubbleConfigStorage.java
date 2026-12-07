@@ -21,12 +21,12 @@ public final class BubbleConfigStorage {
 
     // ── Read / write ──────────────────────────────────────────────────────────
 
-    public static BubbleConfigAttachment get(ServerPlayer player) {
+    public static BubbleStyle get(ServerPlayer player) {
         return Services.PLAYER_DATA.getBubbleConfig(player);
     }
 
     /** Saves the config and pushes it to the player + everyone tracking them. */
-    public static void set(ServerPlayer player, BubbleConfigAttachment config) {
+    public static void set(ServerPlayer player, BubbleStyle config) {
         Services.PLAYER_DATA.setBubbleConfig(player, config);
         syncToTrackingAndSelf(player);
     }

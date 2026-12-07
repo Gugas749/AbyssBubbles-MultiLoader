@@ -1,7 +1,7 @@
 package com.gugas749.abyssbubbles.network;
 
 import com.gugas749.abysscore.api.network.AbyssPacketCodec;
-import com.gugas749.abyssbubbles.data.BubbleConfigAttachment;
+import com.gugas749.abyssbubbles.data.BubbleStyle;
 import com.gugas749.abyssbubbles.util.Color;
 
 import java.util.UUID;
@@ -10,14 +10,14 @@ import java.util.UUID;
  * Server → Client: "player X's bubble config is now Y".
  *
  * Sent on both loaders (see BubbleConfigStorage); the client keeps it in ClientBubbleData.
- * Always sends the FULL config — it's 6 small values, so the delta/flags logic the
- * old handler had isn't worth its complexity here.
+ * Always sends the full style: it's only six small values, so sending just the changed ones
+ * wouldn't be worth the extra code.
  */
-public record BubbleConfigSyncPacket(UUID playerUUID, BubbleConfigAttachment config) {
+public record BubbleConfigSyncPacket(UUID playerUUID, BubbleStyle config) {
 
     public static final AbyssPacketCodec<BubbleConfigSyncPacket> CODEC = AbyssPacketCodec.of(
             (buf, pkt) -> {
-                BubbleConfigAttachment c = pkt.config();
+                BubbleStyle c = pkt.config();
                 buf.writeUUID(pkt.playerUUID());
                 Color.write(buf, c.getBgColor());
                 Color.write(buf, c.getBorderColor());
@@ -28,7 +28,7 @@ public record BubbleConfigSyncPacket(UUID playerUUID, BubbleConfigAttachment con
             },
             buf -> {
                 UUID id = buf.readUUID();
-                BubbleConfigAttachment c = new BubbleConfigAttachment(
+                BubbleStyle c = new BubbleStyle(
                         Color.read(buf),     // bg
                         Color.read(buf),     // border
                         buf.readInt(),       // text color

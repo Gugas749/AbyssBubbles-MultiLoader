@@ -11,6 +11,8 @@ messages are never shown above anyone's head.
 
 ## What a bubble looks like
 
+<img src="images/bubbles-stacked.png" alt="Three stacked chat bubbles above a player" width="720">
+
 ```
         ┌──────────────────────┐
         │ older message        │   ← pushed up by newer ones

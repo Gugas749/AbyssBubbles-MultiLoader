@@ -2,7 +2,7 @@ package com.gugas749.abyssbubbles;
 
 import com.gugas749.abyssbubbles.client.BubbleRenderer;
 import com.gugas749.abyssbubbles.client.ClientBubbleData;
-import com.gugas749.abyssbubbles.client.NametagRenderer;
+import com.gugas749.abyssbubbles.client.NametagVisibility;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,7 +28,7 @@ public class NeoForgeClientEventListeners {
 
     @SubscribeEvent
     public static void onNametagRender(RenderNameTagEvent event) {
-        if (NametagRenderer.shouldHideNametag(event.getEntity())) {
+        if (NametagVisibility.shouldHide(event.getEntity())) {
             event.setCanRender(TriState.FALSE);
         }
     }

@@ -10,24 +10,7 @@ Opens your bubble settings. You need the **config** permission
 
 The screen opens with your current settings. Nothing changes until you press **Save**.
 
-```
-┌ Bubble Settings ─────────────────────────────────────────────┐
-│ COLORS                                     PREVIEW           │
-│ Background Color   [FFFFFF] ■              ┌────────┐        │
-│ Border Color       [000000] ■              │ Hello! │        │
-│ Text Color         [000000] ■              └───┬────┘        │
-│                                                              │
-│ LAYOUT                                                       │
-│ [ Vertical Offset: 3.0 ─────●──────── ]                      │
-│ [ Spacing: 4.0 ────────●──────────── ]                       │
-│ [✓] Hide nametag while talking                               │
-│                                                              │
-│ Import / Export                                              │
-│ [ Paste export string here...       ] [Export] [Import]      │
-│                                                              │
-│ [ Save ] [ Cancel ]                                          │
-└──────────────────────────────────────────────────────────────┘
-```
+<img src="images/settings-screen.png" alt="The bubble settings screen" width="720">
 
 ## Colors
 
@@ -66,6 +49,8 @@ Share a style with a friend, or keep a copy of yours:
 
 - **Export** writes your current settings as a text string into the field **and copies it to the clipboard**.
 - **Import** reads the string in the field and fills in the colors, sliders and toggle. Press **Save** to keep them.
+
+<img src="images/settings-import.png" alt="The settings screen after importing a purple style" width="640">
 
 The string has six parts, separated by commas:
 

@@ -2,7 +2,7 @@ package com.gugas749.abyssbubbles;
 
 import com.gugas749.abyssbubbles.client.BubbleRenderer;
 import com.gugas749.abyssbubbles.client.ClientBubbleData;
-import com.gugas749.abyssbubbles.client.NametagRenderer;
+import com.gugas749.abyssbubbles.client.NametagVisibility;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderNameTagEvent;
@@ -25,7 +25,7 @@ public class ForgeClientEventListeners {
 
     @SubscribeEvent
     public static void onNametagRender(RenderNameTagEvent event) {
-        if (NametagRenderer.shouldHideNametag(event.getEntity())) {
+        if (NametagVisibility.shouldHide(event.getEntity())) {
             event.setResult(Event.Result.DENY);  // Forge 1.20.1: DENY = never render the nametag
         }
     }

@@ -11,7 +11,7 @@ import com.gugas749.abysscore.api.gui.widget.AbyssSlider;
 import com.gugas749.abysscore.api.gui.widget.AbyssTextField;
 import com.gugas749.abysscore.api.gui.widget.AbyssToggle;
 import com.gugas749.abysscore.api.permission.AbyssPermissionLevel;
-import com.gugas749.abyssbubbles.data.BubbleConfigAttachment;
+import com.gugas749.abyssbubbles.data.BubbleStyle;
 import com.gugas749.abyssbubbles.network.BubbleConfigUpdatePacket;
 import com.gugas749.abyssbubbles.network.ModNetwork;
 import com.gugas749.abyssbubbles.network.OpenBubbleScreenPacket;
@@ -27,8 +27,8 @@ import java.util.Locale;
 public class BubbleConfigScreen extends AbyssPanelScreen {
 
     // Same ranges the server enforces
-    private static final double OFFSET_MIN = BubbleConfigAttachment.OFFSET_MIN, OFFSET_MAX = BubbleConfigAttachment.OFFSET_MAX;
-    private static final double SPACING_MIN = BubbleConfigAttachment.SPACING_MIN, SPACING_MAX = BubbleConfigAttachment.SPACING_MAX;
+    private static final double OFFSET_MIN = BubbleStyle.OFFSET_MIN, OFFSET_MAX = BubbleStyle.OFFSET_MAX;
+    private static final double SPACING_MIN = BubbleStyle.SPACING_MIN, SPACING_MAX = BubbleStyle.SPACING_MAX;
 
     // Working state (the three colors as the text the player typed)
     private String bgHex, borderHex, textHex;
@@ -205,7 +205,7 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
         if (text == null)   { errorKey = "abyssbubbles.screen.error.invalid_text"; return; }
 
         ModNetwork.CHANNEL.sendToServer(new BubbleConfigUpdatePacket(
-                rgbToColor(bg), rgbToColor(border), text, offset, spacing, hideNametag));
+                Color.fromRgb(bg), Color.fromRgb(border), text, offset, spacing, hideNametag));
         onClose();
     }
 
@@ -272,15 +272,11 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
     }
 
     private static double clamp(double v, double min, double max) {
-        return BubbleConfigAttachment.clamp(v, min, max);
+        return BubbleStyle.clamp(v, min, max);
     }
 
     private static String format(double v) {
         return String.format(Locale.ROOT, "%.1f", v);
-    }
-
-    private static Color rgbToColor(int rgb) {
-        return new Color(((rgb >> 16) & 0xFF) / 255f, ((rgb >> 8) & 0xFF) / 255f, (rgb & 0xFF) / 255f);
     }
 
     private static String colorToHex(Color c) {

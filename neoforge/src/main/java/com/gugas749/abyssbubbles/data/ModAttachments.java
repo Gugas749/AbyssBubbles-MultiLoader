@@ -13,10 +13,10 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public class ModAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Constants.MOD_ID);
 
-    public static final Supplier<AttachmentType<BubbleConfigAttachment>> BUBBLE_CONFIG = ATTACHMENT_TYPES.register(
+    public static final Supplier<AttachmentType<BubbleStyle>> BUBBLE_CONFIG = ATTACHMENT_TYPES.register(
         "bubble_config",
-        () -> AttachmentType.builder(BubbleConfigAttachment::createDefault)
-            .serialize(BubbleConfigAttachment.CODEC)
+        () -> AttachmentType.builder(BubbleStyle::createDefault)
+            .serialize(BubbleStyle.CODEC)
             .copyOnDeath()
             .build()
     );

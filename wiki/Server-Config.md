@@ -18,13 +18,13 @@ AbyssBubbles has one config file, a **server** config:
 
 | Section | Option | Default | Range | What it does |
 |---|---|---|---|---|
-| Permissions | `only_ops_can_change` | `false` | `true` / `false` | When `true`, only players with OP level 2+ can save bubble settings. Others still need the **config** permission to open the screen, but their saves are refused with a chat message. |
-| General Settings | `max_bubbles` | `5` | 0 – 15 | How many bubbles a player can show at once. The oldest goes away when a new one would go over. `0` means no bubbles are shown. |
-| Visual Settings | `hide_nametag` | `true` | `true` / `false` | **Default** for "Hide nametag while talking". Players with **config** access can change their own. |
-| Visual Settings | `bubble_padding` | `6` | 0 – 15 | Space between the text and the bubble's edge, in GUI pixels. Same for everyone. |
-| Visual Settings | `bubble_spacing` | `4.0` | 0.0 – 10.0 | **Default** gap between stacked bubbles. Players can change their own. |
-| Visual Settings | `bubble_offset` | `3.0` | -2.0 – 50.0 | **Default** height of the bubbles above the head, in tenths of a block. Players can change their own. |
-| Time Settings | `bubble_lifetime` | `500` | 20 – 1200 | How long a bubble stays, in ticks (20 ticks = 1 second). Default is 25 s; the range is 1 s to 60 s. |
+| `permissions` | `only_ops_can_change` | `false` | `true` / `false` | When `true`, only players with OP level 2+ can save bubble settings. Others still need the **config** permission to open the screen, but their saves are refused with a chat message. |
+| `bubbles` | `max_bubbles` | `5` | 0 – 15 | How many bubbles a player can show at once. The oldest goes away when a new one would go over. `0` means no bubbles are shown. |
+| `player_defaults` | `hide_nametag` | `true` | `true` / `false` | **Default** for "Hide nametag while talking". Players with **config** access can change their own. |
+| `bubbles` | `bubble_padding` | `6` | 0 – 15 | Space between the text and the bubble's edge, in GUI pixels. Same for everyone. |
+| `player_defaults` | `bubble_spacing` | `4.0` | 0.0 – 10.0 | **Default** gap between stacked bubbles. Players can change their own. |
+| `player_defaults` | `bubble_offset` | `3.0` | -2.0 – 50.0 | **Default** height of the bubbles above the head, in tenths of a block. Players can change their own. |
+| `bubbles` | `bubble_lifetime` | `500` | 20 – 1200 | How long a bubble stays, in ticks (20 ticks = 1 second). Default is 25 s; the range is 1 s to 60 s. |
 
 **Defaults vs. player settings.** `hide_nametag`, `bubble_spacing` and `bubble_offset` are only the starting
 values. Once a player's own values are stored, changing the config won't change them:
@@ -36,35 +36,37 @@ values. Once a player's own values are stored, changing the config won't change 
 
 ## Example file
 
-The file looks like this (the exact comment lines may differ slightly between loaders):
+The file looks like this. Older builds called the sections `Permissions`, `General Settings`, `Visual Settings`
+and `Time Settings`; values under those old names are ignored, so set them again in the new sections.
 
 ```toml
-[Permissions]
-	#If true, only OPs can change their visual settings
+#Who may change their bubble style
+[permissions]
+	#true: only operators (permission level 2+) can save a bubble style, even with the 'config' permission
 	only_ops_can_change = false
 
-["General Settings"]
-	#Max number of bubbles above the player's head
+#Rules for every bubble on the server
+[bubbles]
+	#How many bubbles one player can show at once; the oldest disappears first (0 = no bubbles)
 	#Range: 0 ~ 15
 	max_bubbles = 5
-
-["Visual Settings"]
-	#Default for 'hide nametag while talking': if true, the nametag is hidden while bubbles are shown (WARNING: Players can change this value in game)
-	hide_nametag = true
-	#Bubble's inner space
-	#Range: 0 ~ 15
-	bubble_padding = 6
-	#Default value for the spacing between bubbles (WARNING: Players can change their spacing in game)
-	#Range: 0.0 ~ 10.0
-	bubble_spacing = 4.0
-	#Default height of the bubbles above the player's head, in tenths of a block (WARNING: Players can change their offset in game)
-	#Range: -2.0 ~ 50.0
-	bubble_offset = 3.0
-
-["Time Settings"]
-	#How long will a single bubble last? (In ticks)
+	#How long a bubble stays, in ticks (20 ticks = 1 second)
 	#Range: 20 ~ 1200
 	bubble_lifetime = 500
+	#Empty space between the text and the edge of the bubble, in GUI pixels
+	#Range: 0 ~ 15
+	bubble_padding = 6
+
+#Starting values for players who never saved a style. Players with the 'config' permission can change their own.
+[player_defaults]
+	#Hide the player's nametag while they have a bubble
+	hide_nametag = true
+	#Height of the bubbles above the head, in tenths of a block
+	#Range: -2.0 ~ 50.0
+	bubble_offset = 3.0
+	#Gap between stacked bubbles, in GUI pixels
+	#Range: 0.0 ~ 10.0
+	bubble_spacing = 4.0
 ```
 
 ## Other saved data

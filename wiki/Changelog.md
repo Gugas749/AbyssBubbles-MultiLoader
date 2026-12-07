@@ -17,6 +17,11 @@ One code base now builds both jars: **NeoForge 1.21.1** and **Forge 1.20.1**. Bo
 - The slider and config ranges now match: offset -2.0 to 50.0, spacing 0.0 to 10.0.
 - New bubbles no longer flash at zero height on their first frame.
 - The mod now has a logo and a homepage link in the mods list.
+- **New bubble texture**, with rounder corners, a soft shadow and a new tail. Resource packs that replace
+  `allparts.png` still work: the layout is unchanged.
+- **Server config reorganized** into three sections: `permissions`, `bubbles` and `player_defaults`. The option
+  names are the same, but values set under the old section names are not read: set them again after updating.
+- Very small bubbles (`bubble_padding` below 3) no longer squash their rounded corners.
 
 ## Before 0.0.4
 
@@ -30,5 +35,5 @@ One code base now builds both jars: **NeoForge 1.21.1** and **Forge 1.20.1**. Bo
 - **Export** also copies the string to the clipboard. **Import** now applies the hide-nametag part too.
 - Labels are measured with the real font, so fields never cover them in any language.
 
-**First version:** a remake of the Chat Bubbles mod for **NeoForge 1.21.1**, with per-player colors, offset and
-spacing, an import/export string, and two permissions per player (usage and config).
+**First version** for **NeoForge 1.21.1**, with per-player colors, offset and spacing, an import/export string, and
+two permissions per player (usage and config).

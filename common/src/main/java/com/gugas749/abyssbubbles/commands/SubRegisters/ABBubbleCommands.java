@@ -2,7 +2,7 @@ package com.gugas749.abyssbubbles.commands.SubRegisters;
 
 import com.gugas749.abyssbubbles.Constants;
 import com.gugas749.abyssbubbles.commands.BubblePermissionManager;
-import com.gugas749.abyssbubbles.data.BubbleConfigAttachment;
+import com.gugas749.abyssbubbles.data.BubbleStyle;
 import com.gugas749.abyssbubbles.data.BubbleConfigStorage;
 import com.gugas749.abyssbubbles.network.ModNetwork;
 import com.gugas749.abyssbubbles.network.OpenBubbleScreenPacket;
@@ -65,7 +65,7 @@ public class ABBubbleCommands {
                 player.sendSystemMessage(Component.translatable("abyssbubbles.command.no_config_permission"));
                 return 0;
             }
-            BubbleConfigAttachment data = BubbleConfigStorage.get(player);
+            BubbleStyle data = BubbleConfigStorage.get(player);
             ModNetwork.CHANNEL.sendToPlayer(player, new OpenBubbleScreenPacket(
                     data.getBgColor(), data.getBorderColor(), data.getTextColor(),
                     data.getOffset(), data.getSpacing(), data.isHideNametag()));

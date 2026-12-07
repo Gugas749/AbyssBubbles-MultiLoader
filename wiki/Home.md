@@ -8,6 +8,8 @@ AbyssBubbles shows what players type in chat as **speech bubbles above their hea
 their own bubble colors, height and spacing in a settings screen, and copy their style to someone else with
 an export string.
 
+<img src="images/bubbles-custom-style.png" alt="Purple chat bubbles above a player" width="720">
+
 This wiki is for **players**, **server owners** and **developers**.
 
 **The main idea:** server staff decide **who** gets bubbles and who may style them (two permissions per

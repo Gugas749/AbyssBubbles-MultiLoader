@@ -26,7 +26,7 @@ The bubble is drawn from one 64 × 64 texture, `assets/abyssbubbles/textures/all
 | Arrow border | 48, 0 | 12 × 7 | Border color |
 | Arrow background | 48, 7 | 12 × 7 | Background color |
 
-Keep the parts **white** (or grey): the game multiplies them by each player's colors. Any other color would tint
+Keep the parts **white** (or grey; the shadow is translucent white): the game multiplies them by each player's colors. Any other color would tint
 every player's bubble.
 
 Text is in `assets/abyssbubbles/lang/en_us.json` and `pt_br.json`.

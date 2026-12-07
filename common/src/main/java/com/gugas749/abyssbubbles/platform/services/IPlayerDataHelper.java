@@ -1,6 +1,6 @@
 package com.gugas749.abyssbubbles.platform.services;
 
-import com.gugas749.abyssbubbles.data.BubbleConfigAttachment;
+import com.gugas749.abyssbubbles.data.BubbleStyle;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -14,8 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
 public interface IPlayerDataHelper {
 
     /** The saved config, or the defaults from the server config if the player has none yet. */
-    BubbleConfigAttachment getBubbleConfig(ServerPlayer player);
+    BubbleStyle getBubbleConfig(ServerPlayer player);
 
     /** Saves the config. Does NOT sync it. */
-    void setBubbleConfig(ServerPlayer player, BubbleConfigAttachment config);
+    void setBubbleConfig(ServerPlayer player, BubbleStyle config);
 }

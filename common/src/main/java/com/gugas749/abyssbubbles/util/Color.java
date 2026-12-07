@@ -27,6 +27,11 @@ public record Color(float r, float g, float b) {
         return new Color(buf.readFloat(), buf.readFloat(), buf.readFloat());
     }
 
+    /** 0xRRGGBB → Color (any alpha bits are ignored). */
+    public static Color fromRgb(int rgb) {
+        return new Color(((rgb >> 16) & 0xFF) / 255.0F, ((rgb >> 8) & 0xFF) / 255.0F, (rgb & 0xFF) / 255.0F);
+    }
+
     /** Same color with every channel forced into 0..1 (NaN becomes 0). For values that came from a client. */
     public Color clamped() {
         return new Color(clamp01(r), clamp01(g), clamp01(b));

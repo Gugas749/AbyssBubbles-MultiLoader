@@ -6,10 +6,12 @@
 </h1>
 <br>
 
-<p>Overhead chat bubbles</p>
-<p>With a bunch of costumization and export/import bubble config option</p>
+Shows chat messages as speech bubbles above players' heads. Each player can style their own bubble (colors,
+height, spacing, hide nametag while talking) and share the style with an export string. Server staff choose who gets
+bubbles and who may style them.
 
-Requires [AbyssCore](https://github.com/Gugas749).
+Requires [AbyssCore](https://github.com/Gugas749/AbyssCore-MultiLoader). Full documentation is in the
+[wiki](https://github.com/Gugas749/AbyssBubbles-MultiLoader/wiki).
 
 ---
 
@@ -47,7 +49,7 @@ The version is `abysscore_version` in `gradle.properties`.
 Jars end up in `neoforge/build/libs` and `forge/build/libs` (the Forge one is reobfuscated to SRG names,
 as Forge 1.20.1 needs).
 
-Fabric is not built: AbyssCore has no Fabric version (`include('fabric')` is commented out in `settings.gradle`).
+There is no Fabric version: AbyssCore, a required dependency, has no Fabric version.
 
 ---
 

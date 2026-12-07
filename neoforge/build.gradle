@@ -17,10 +17,16 @@ neoForge {
     runs {
         configureEach {
             systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
-            ideName = "NeoForge ${it.name.capitalize()} (${project.path})" // Unify the run config names with fabric
+            ideName = "NeoForge ${it.name.capitalize()} (${project.path})"
         }
         client {
             client()
+            programArguments.addAll('--quickPlayMultiplayer', '127.0.0.1:25565', '--username', 'Steve')
+        }
+        alex {
+            client()
+            gameDirectory = project.file('run-client2')
+            programArguments.addAll('--quickPlayMultiplayer', '127.0.0.1:25565', '--username', 'Alex')
         }
         data {
             data()
@@ -28,6 +34,7 @@ neoForge {
         server {
             server()
             programArgument '--nogui'
+            gameDirectory = project.file('run-server')
         }
     }
     mods {

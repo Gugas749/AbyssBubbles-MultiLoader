@@ -4,58 +4,36 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.FriendlyByteBuf;
 
+/** An opaque RGB color, each channel 0..1. */
 public record Color(float r, float g, float b) {
-   // 1.20.1 has no StreamCodec — packets write/read colors with these two helpers (works on both versions).
-   // Same wire format as before: three floats, r then g then b.
-   public static void write(FriendlyByteBuf buf, Color color) {
-      buf.writeFloat(color.r());
-      buf.writeFloat(color.g());
-      buf.writeFloat(color.b());
-   }
 
-   public static Color read(FriendlyByteBuf buf) {
-      return new Color(buf.readFloat(), buf.readFloat(), buf.readFloat());
-   }
+    public static final Codec<Color> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(
+                    Codec.FLOAT.fieldOf("r").forGetter(Color::r),
+                    Codec.FLOAT.fieldOf("g").forGetter(Color::g),
+                    Codec.FLOAT.fieldOf("b").forGetter(Color::b)
+            ).apply(instance, Color::new)
+    );
 
-   public static final Codec<Color> CODEC = RecordCodecBuilder.create(
-      instance -> instance.group(
-            Codec.FLOAT.fieldOf("r").forGetter(Color::r), Codec.FLOAT.fieldOf("g").forGetter(Color::g), Codec.FLOAT.fieldOf("b").forGetter(Color::b)
-         )
-         .apply(instance, Color::new)
-   );
+    // 1.20.1 has no StreamCodec: packets write/read colors with these two helpers (works on both versions).
+    // Wire format: three floats, r then g then b.
+    public static void write(FriendlyByteBuf buf, Color color) {
+        buf.writeFloat(color.r());
+        buf.writeFloat(color.g());
+        buf.writeFloat(color.b());
+    }
 
-   public static boolean isHex(String hex) {
-      return hex != null && hex.matches("^#?[0-9-a-fA-F]+$");
-   }
+    public static Color read(FriendlyByteBuf buf) {
+        return new Color(buf.readFloat(), buf.readFloat(), buf.readFloat());
+    }
 
-   public static int hexStrToInt(String hex) {
-      if (hex.startsWith("#")) {
-         hex = hex.substring(1);
-      }
+    /** Same color with every channel forced into 0..1 (NaN becomes 0). For values that came from a client. */
+    public Color clamped() {
+        return new Color(clamp01(r), clamp01(g), clamp01(b));
+    }
 
-      return Integer.parseInt(hex, 16);
-   }
-
-   public static int rgbToHex(Color rgb) {
-      return (int)(rgb.r() * 255.0F) << 16 | (int)(rgb.g() * 255.0F) << 8 | (int)(rgb.b() * 255.0F);
-   }
-
-   public static Color hexToRGB(String hex) {
-      if (hex.startsWith("#")) {
-         hex = hex.substring(1);
-      }
-
-      int colorInt = Integer.parseInt(hex, 16);
-      float r = ((colorInt & 0xFF0000) >> 16) / 255.0F;
-      float g = ((colorInt & 0xFF00) >> 8) / 255.0F;
-      float b = (colorInt & 0xFF) / 255.0F;
-      return new Color(r, g, b);
-   }
-
-   public static Color hexToRGB(int hex) {
-      float r = ((hex & 0xFF0000) >> 16) / 255.0F;
-      float g = ((hex & 0xFF00) >> 8) / 255.0F;
-      float b = (hex & 0xFF) / 255.0F;
-      return new Color(r, g, b);
-   }
+    private static float clamp01(float v) {
+        if (Float.isNaN(v)) return 0.0F;
+        return Math.max(0.0F, Math.min(1.0F, v));
+    }
 }

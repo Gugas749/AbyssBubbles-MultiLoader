@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "${neoforge_loader_version_range}"
-issueTrackerURL = "https://github.com/Gugas749/AbyssBubbles/issues"
+issueTrackerURL = "https://github.com/Gugas749/AbyssBubbles-MultiLoader/issues"
 license = "${license}"
 
 [[mods]]
@@ -9,6 +9,8 @@ version = "${version}"
 displayName = "${mod_name}"
 credits = "${credits}"
 authors = "${mod_author}"
+logoFile = "${mod_id}.png"
+displayURL = "https://github.com/Gugas749/AbyssBubbles-MultiLoader"
 description = '''${description}'''
 
 [[dependencies."${mod_id}"]]
@@ -28,7 +30,7 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "abysscore"
 type = "required"
-versionRange = "*"
+versionRange = "[0.1.0,)"
 # AFTER: AbyssCore loads first, so its network/permission services exist before we use them
 ordering = "AFTER"
 side = "BOTH"

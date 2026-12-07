@@ -15,25 +15,25 @@ import net.minecraft.world.entity.player.Player;
  */
 public class NametagRenderer {
 
-   public static boolean shouldHideNametag(Entity entity) {
-      if (entity instanceof Player player) {
-         BubbleConfigAttachment config = ClientBubbleData.config(player.getUUID());
-         boolean hideNametag = config.isHideNametag();
-         if (hideNametag) {
-            List<Bubble> bubbles = ClientBubbleData.bubbles(player.getUUID()).bubbles();
-            if (bubbles.size() > 0) {
-               int LIFETIME = AbyssBubblesConfig.bubbleLifetime();
-               long gameTime = player.level().getGameTime();
+    public static boolean shouldHideNametag(Entity entity) {
+        if (entity instanceof Player player) {
+            BubbleConfigAttachment config = ClientBubbleData.config(player.getUUID());
+            boolean hideNametag = config.isHideNametag();
+            if (hideNametag) {
+                List<Bubble> bubbles = ClientBubbleData.bubbles(player.getUUID()).bubbles();
+                if (bubbles.size() > 0) {
+                    int LIFETIME = AbyssBubblesConfig.bubbleLifetime();
+                    long gameTime = player.level().getGameTime();
 
-               for (Bubble bubble : bubbles) {
-                  long age = gameTime - bubble.startTime();
-                  if (age < LIFETIME) {
-                     return true;
-                  }
-               }
+                    for (Bubble bubble : bubbles) {
+                        long age = gameTime - bubble.startTime();
+                        if (age < LIFETIME) {
+                            return true;
+                        }
+                    }
+                }
             }
-         }
-      }
-      return false;
-   }
+        }
+        return false;
+    }
 }

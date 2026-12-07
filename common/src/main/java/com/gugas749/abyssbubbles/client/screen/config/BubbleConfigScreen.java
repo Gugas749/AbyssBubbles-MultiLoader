@@ -11,6 +11,7 @@ import com.gugas749.abysscore.api.gui.widget.AbyssSlider;
 import com.gugas749.abysscore.api.gui.widget.AbyssTextField;
 import com.gugas749.abysscore.api.gui.widget.AbyssToggle;
 import com.gugas749.abysscore.api.permission.AbyssPermissionLevel;
+import com.gugas749.abyssbubbles.data.BubbleConfigAttachment;
 import com.gugas749.abyssbubbles.network.BubbleConfigUpdatePacket;
 import com.gugas749.abyssbubbles.network.ModNetwork;
 import com.gugas749.abyssbubbles.network.OpenBubbleScreenPacket;
@@ -25,8 +26,9 @@ import java.util.Locale;
 
 public class BubbleConfigScreen extends AbyssPanelScreen {
 
-    private static final double OFFSET_MIN = -2.0, OFFSET_MAX = 50.0;
-    private static final double SPACING_MIN = 1.0, SPACING_MAX = 10.0;
+    // Same ranges the server enforces
+    private static final double OFFSET_MIN = BubbleConfigAttachment.OFFSET_MIN, OFFSET_MAX = BubbleConfigAttachment.OFFSET_MAX;
+    private static final double SPACING_MIN = BubbleConfigAttachment.SPACING_MIN, SPACING_MAX = BubbleConfigAttachment.SPACING_MAX;
 
     // Working state (the three colors as the text the player typed)
     private String bgHex, borderHex, textHex;
@@ -105,9 +107,8 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
                     v -> Component.translatable("abyssbubbles.screen.spacing")
                             .append(": " + format(fromSlider(v, SPACING_MIN, SPACING_MAX))),
                     v -> { spacing = fromSlider(v, SPACING_MIN, SPACING_MAX); errorKey = null; })));
-            // The old screen had no control for this at all — only the export string carried it
             col.add(ctx.add(new AbyssToggle(0, 0,
-                    Component.translatableWithFallback("abyssbubbles.screen.hide_nametag", "Hide nametag while talking"),
+                    Component.translatable("abyssbubbles.screen.hide_nametag"),
                     hideNametag, on -> hideNametag = on)));
 
             // ── Import / export ──
@@ -115,7 +116,7 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
             int buttonW = 60;
             int ioFieldW = ctx.width - 2 * (buttonW + 4);
             var io = ctx.add(new AbyssTextField(ctx.x, ioY, ioFieldW,
-                    Component.translatableWithFallback("abyssbubbles.screen.import_hint", "Paste export string here...")));
+                    Component.translatable("abyssbubbles.screen.import_hint")));
             io.setMaxLength(512);
             io.setValue(importText);
             io.setResponder(v -> { importText = v; errorKey = null; });
@@ -143,12 +144,12 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
             Font font = ctx.font();
 
             // Colors: labels + swatches (a swatch shows the typed color, or an empty frame while it's invalid)
-            AbyssDraw.sectionTitle(g, font, Component.literal("COLORS"), ctx.x, ctx.y + COLORS_Y);
+            AbyssDraw.sectionTitle(g, font, Component.translatable("abyssbubbles.screen.section.colors"), ctx.x, ctx.y + COLORS_Y);
             colorRow(g, font, ctx, 0, "abyssbubbles.screen.bg_color", bgHex);
             colorRow(g, font, ctx, 1, "abyssbubbles.screen.border_color", borderHex);
             colorRow(g, font, ctx, 2, "abyssbubbles.screen.text_color", textHex);
 
-            AbyssDraw.sectionTitle(g, font, Component.literal("LAYOUT"), ctx.x, ctx.y + LAYOUT_Y);
+            AbyssDraw.sectionTitle(g, font, Component.translatable("abyssbubbles.screen.section.layout"), ctx.x, ctx.y + LAYOUT_Y);
             g.drawString(font, Component.translatable("abyssbubbles.screen.import_export"),
                     ctx.x, ctx.y + IO_Y - 11, AbyssTheme.TEXT_DIM, false);
 
@@ -174,7 +175,7 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
 
         /** A small live bubble with the current colors, so players see the result before saving. */
         private void renderPreview(GuiGraphics g, Font font, int x, int y, int w) {
-            AbyssDraw.sectionTitle(g, font, Component.literal("PREVIEW"), x, y);
+            AbyssDraw.sectionTitle(g, font, Component.translatable("abyssbubbles.screen.section.preview"), x, y);
             int bg = orDefault(parseRgb(bgHex), 0x000000);
             int border = orDefault(parseRgb(borderHex), 0xFFFFFF);
             int text = orDefault(parseRgb(textHex), 0xFFFFFF);
@@ -233,7 +234,7 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
             textHex = clean(p[2]);
             offset = clamp(Double.parseDouble(p[3].trim()), OFFSET_MIN, OFFSET_MAX);
             spacing = clamp(Double.parseDouble(p[4].trim()), SPACING_MIN, SPACING_MAX);
-            hideNametag = Boolean.parseBoolean(p[5].trim());   // the old screen ignored this part
+            hideNametag = Boolean.parseBoolean(p[5].trim());
             errorKey = null;
             ctx.rebuild();   // fields, sliders and toggle pick up the new values
         } catch (Exception e) {
@@ -271,7 +272,7 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
     }
 
     private static double clamp(double v, double min, double max) {
-        return Math.max(min, Math.min(max, v));
+        return BubbleConfigAttachment.clamp(v, min, max);
     }
 
     private static String format(double v) {
@@ -283,11 +284,11 @@ public class BubbleConfigScreen extends AbyssPanelScreen {
     }
 
     private static String colorToHex(Color c) {
-        return String.format("%02X%02X%02X",
+        return String.format(Locale.ROOT, "%02X%02X%02X",
                 Math.round(c.r() * 255), Math.round(c.g() * 255), Math.round(c.b() * 255));
     }
 
     private static String intToHex(int color) {
-        return String.format("%06X", color & 0xFFFFFF);
+        return String.format(Locale.ROOT, "%06X", color & 0xFFFFFF);
     }
 }

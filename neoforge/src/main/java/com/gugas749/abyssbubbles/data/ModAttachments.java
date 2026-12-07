@@ -11,13 +11,13 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * version, so existing worlds keep their settings). Syncing to clients is done by BubbleConfigStorage.
  */
 public class ModAttachments {
-   public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Constants.MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Constants.MOD_ID);
 
-   public static final Supplier<AttachmentType<BubbleConfigAttachment>> BUBBLE_CONFIG = ATTACHMENT_TYPES.register(
-      "bubble_config",
-      () -> AttachmentType.builder(BubbleConfigAttachment::createDefault)
-         .serialize(BubbleConfigAttachment.CODEC)
-         .copyOnDeath()
-         .build()
-   );
+    public static final Supplier<AttachmentType<BubbleConfigAttachment>> BUBBLE_CONFIG = ATTACHMENT_TYPES.register(
+        "bubble_config",
+        () -> AttachmentType.builder(BubbleConfigAttachment::createDefault)
+            .serialize(BubbleConfigAttachment.CODEC)
+            .copyOnDeath()
+            .build()
+    );
 }

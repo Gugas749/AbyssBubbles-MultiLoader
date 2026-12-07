@@ -1,9 +1,9 @@
 {
   "abyssbubbles.screen.title": "Configurações de Balão",
-  "abyssbubbles.screen.bg_color": "Cor de Fundo (AARRGGBB)",
-  "abyssbubbles.screen.border_color": "Cor da Borda (AARRGGBB)",
-  "abyssbubbles.screen.text_color": "Cor do Texto (AARRGGBB)",
-  "abyssbubbles.screen.vertical_offset": "Offset Vertical (blocos)",
+  "abyssbubbles.screen.bg_color": "Cor de Fundo",
+  "abyssbubbles.screen.border_color": "Cor da Borda",
+  "abyssbubbles.screen.text_color": "Cor do Texto",
+  "abyssbubbles.screen.vertical_offset": "Offset Vertical",
   "abyssbubbles.screen.import_export": "Importar / Exportar",
   "abyssbubbles.screen.save": "Salvar",
   "abyssbubbles.screen.export": "Exportar",
@@ -12,7 +12,6 @@
   "abyssbubbles.screen.error.invalid_bg": "Cor de fundo inválida.",
   "abyssbubbles.screen.error.invalid_border": "Cor da borda inválida.",
   "abyssbubbles.screen.error.invalid_text": "Cor de texto inválida.",
-  "abyssbubbles.screen.error.invalid_offset": "Valor de offset inválido.",
   "abyssbubbles.screen.error.empty_import": "Cole uma string de exportação primeiro.",
   "abyssbubbles.screen.error.invalid_import": "String de importação inválida.",
   "abyssbubbles.command.player_only": "§1[AbyssBubbles] §cEste comando só pode ser usado por um jogador.",
@@ -27,5 +26,10 @@
   "abyssbubbles.command.config_revoked_staff": "§1[AbyssBubbles] §fAcesso de configuração de balão removido de %1$s.",
   "abyssbubbles.command.player_not_found": "§1[AbyssBubbles] §cJogador não encontrado.",
   "abyssbubbles.screen.spacing": "Espaçamento (entre balões)",
-  "abyssbubbles.screen.error.invalid_spacing": "Valor de espaçamento inválido."
+  "abyssbubbles.screen.hide_nametag": "Esconder nome ao falar",
+  "abyssbubbles.screen.import_hint": "Cole a string de exportação aqui...",
+  "abyssbubbles.screen.section.colors": "CORES",
+  "abyssbubbles.screen.section.layout": "LAYOUT",
+  "abyssbubbles.screen.section.preview": "PRÉVIA",
+  "abyssbubbles.command.only_ops": "§1[AbyssBubbles] §cSomente operadores podem alterar as configurações de balão neste servidor."
 }

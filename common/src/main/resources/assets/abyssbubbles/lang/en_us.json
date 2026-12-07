@@ -1,9 +1,9 @@
 {
   "abyssbubbles.screen.title": "Bubble Settings",
-  "abyssbubbles.screen.bg_color": "Background Color (AARRGGBB)",
-  "abyssbubbles.screen.border_color": "Border Color (AARRGGBB)",
-  "abyssbubbles.screen.text_color": "Text Color (AARRGGBB)",
-  "abyssbubbles.screen.vertical_offset": "Vertical Offset (blocks)",
+  "abyssbubbles.screen.bg_color": "Background Color",
+  "abyssbubbles.screen.border_color": "Border Color",
+  "abyssbubbles.screen.text_color": "Text Color",
+  "abyssbubbles.screen.vertical_offset": "Vertical Offset",
   "abyssbubbles.screen.import_export": "Import / Export",
   "abyssbubbles.screen.save": "Save",
   "abyssbubbles.screen.export": "Export",
@@ -12,7 +12,6 @@
   "abyssbubbles.screen.error.invalid_bg": "Invalid background color hex.",
   "abyssbubbles.screen.error.invalid_border": "Invalid border color hex.",
   "abyssbubbles.screen.error.invalid_text": "Invalid text color hex.",
-  "abyssbubbles.screen.error.invalid_offset": "Invalid offset value.",
   "abyssbubbles.screen.error.empty_import": "Paste an export string first.",
   "abyssbubbles.screen.error.invalid_import": "Invalid import string.",
   "abyssbubbles.command.player_only": "§1[AbyssBubbles] §cThis command can only be used by a player.",
@@ -27,5 +26,10 @@
   "abyssbubbles.command.config_revoked_staff": "§1[AbyssBubbles] §fRevoked bubble config access from %1$s.",
   "abyssbubbles.command.player_not_found": "§1[AbyssBubbles] §cPlayer not found.",
   "abyssbubbles.screen.spacing": "Spacing (between bubbles)",
-  "abyssbubbles.screen.error.invalid_spacing": "Invalid spacing value."
+  "abyssbubbles.screen.hide_nametag": "Hide nametag while talking",
+  "abyssbubbles.screen.import_hint": "Paste export string here...",
+  "abyssbubbles.screen.section.colors": "COLORS",
+  "abyssbubbles.screen.section.layout": "LAYOUT",
+  "abyssbubbles.screen.section.preview": "PREVIEW",
+  "abyssbubbles.command.only_ops": "§1[AbyssBubbles] §cOnly operators can change bubble settings on this server."
 }

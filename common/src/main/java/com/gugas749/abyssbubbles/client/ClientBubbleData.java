@@ -6,25 +6,23 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * CLIENT side: what this client knows about every player's bubbles and bubble config.
- *
- * Keyed by player UUID instead of being stored ON the player entity. Advantage: a packet
- * for a player whose entity isn't loaded yet is not lost — it's waiting here when the entity appears.
- */
 public final class ClientBubbleData {
-
+    // Keyed by player UUID instead of stored on the entity, so a packet for a player whose entity
+    // isn't loaded yet is not lost
     private static final Map<UUID, BubbleStack> BUBBLES = new HashMap<>();
     private static final Map<UUID, BubbleStyle> CONFIGS = new HashMap<>();
 
-    private ClientBubbleData() {}
+
+
+    private ClientBubbleData() {
+    }
 
     public static BubbleStack bubbles(UUID player) {
         return BUBBLES.computeIfAbsent(player, id -> new BubbleStack());
     }
 
+    /** Server defaults until a sync arrives (the server config is synced to the client on join) */
     public static BubbleStyle config(UUID player) {
-        // No sync received yet → server defaults (server config is synced to the client on join)
         return CONFIGS.computeIfAbsent(player, id -> BubbleStyle.createDefault());
     }
 
@@ -32,7 +30,7 @@ public final class ClientBubbleData {
         CONFIGS.put(player, config);
     }
 
-    /** Leaving a world/server: forget everything so nothing leaks into the next one. Called by the loader's logout event. */
+    /** Called on logout, so nothing leaks into the next world or server */
     public static void clear() {
         BUBBLES.clear();
         CONFIGS.clear();

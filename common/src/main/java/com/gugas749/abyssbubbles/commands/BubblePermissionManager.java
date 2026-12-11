@@ -13,36 +13,25 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Tracks two permission levels per player:
- *  - USAGE: chat goes through bubble
- *  - CONFIG: can open config screen and edit bubble style
- *
- * Persisted to world/data/abyssbubbles_perms.dat
- */
 public class BubblePermissionManager extends SavedData {
-
+    /** Saved as world/data/abyssbubbles_perms.dat */
     private static final String DATA_NAME = "abyssbubbles_perms";
 
+    /** Chat from these players shows as a bubble */
     private final Set<UUID> usagePermitted = new HashSet<>();
+    /** These players can open the config screen and edit their bubble style */
     private final Set<UUID> configPermitted = new HashSet<>();
 
-    // -------------------------------------------------------------------------
-    // Singleton access
-    // -------------------------------------------------------------------------
+
 
     public static BubblePermissionManager get(MinecraftServer server) {
         // AbyssCore hides the 1.20.1 / 1.21.1 difference (1.21 wraps load/new in a SavedData.Factory)
         return com.gugas749.abysscore.platform.Services.PLATFORM.getSavedData(
                 server.overworld(),
                 DATA_NAME,
-                BubblePermissionManager::new,    // no file yet → empty
-                BubblePermissionManager::load);  // file exists → read it
+                BubblePermissionManager::new,    // no file yet -> empty
+                BubblePermissionManager::load);  // file exists -> read it
     }
-
-    // -------------------------------------------------------------------------
-    // Permission management
-    // -------------------------------------------------------------------------
 
     public void grantUsage(ServerPlayer player) {
         usagePermitted.add(player.getUUID());
@@ -74,21 +63,24 @@ public class BubblePermissionManager extends SavedData {
         return configPermitted.contains(uuid);
     }
 
-    // -------------------------------------------------------------------------
-    // Persistence
-    // -------------------------------------------------------------------------
-
-    private static BubblePermissionManager load(CompoundTag tag) {  // 1.20.1: no registries parameter
+    // 1.20.1: no registries parameter
+    private static BubblePermissionManager load(CompoundTag tag) {
         BubblePermissionManager mgr = new BubblePermissionManager();
+
         ListTag usage = tag.getList("usage", Tag.TAG_STRING);
-        for (int i = 0; i < usage.size(); i++) mgr.usagePermitted.add(UUID.fromString(usage.getString(i)));
+        for (int i = 0; i < usage.size(); i++) {
+            mgr.usagePermitted.add(UUID.fromString(usage.getString(i)));
+        }
+
         ListTag config = tag.getList("config", Tag.TAG_STRING);
-        for (int i = 0; i < config.size(); i++) mgr.configPermitted.add(UUID.fromString(config.getString(i)));
+        for (int i = 0; i < config.size(); i++) {
+            mgr.configPermitted.add(UUID.fromString(config.getString(i)));
+        }
+
         return mgr;
     }
 
-    // save() differs between 1.20.1 and 1.21.1: both written, no @Override.
-
+    // save() differs between 1.20.1 and 1.21.1: both are written, without @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         return save(tag);
     }
@@ -97,6 +89,7 @@ public class BubblePermissionManager extends SavedData {
         ListTag usage = new ListTag();
         usagePermitted.forEach(uuid -> usage.add(StringTag.valueOf(uuid.toString())));
         tag.put("usage", usage);
+
         ListTag config = new ListTag();
         configPermitted.forEach(uuid -> config.add(StringTag.valueOf(uuid.toString())));
         tag.put("config", config);

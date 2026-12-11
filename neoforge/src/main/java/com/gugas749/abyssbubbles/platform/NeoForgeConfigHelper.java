@@ -4,12 +4,9 @@ import com.gugas749.abyssbubbles.data.BubbleStyle;
 import com.gugas749.abyssbubbles.platform.services.IConfigHelper;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/**
- * The SERVER config, serverconfig/abyssbubbles-server.toml (NeoForge ModConfigSpec).
- * Keep it identical to ForgeConfigHelper: same sections, keys, defaults and ranges.
- */
 public class NeoForgeConfigHelper implements IConfigHelper {
-
+    // serverconfig/abyssbubbles-server.toml
+    // Keep identical to ForgeConfigHelper: same sections, keys, defaults and ranges
     public static final ModConfigSpec SPEC;
 
     private static final ModConfigSpec.BooleanValue ONLY_OPS;
@@ -41,7 +38,8 @@ public class NeoForgeConfigHelper implements IConfigHelper {
                 .defineInRange("bubble_padding", 6, 0, 15);
         b.pop();
 
-        b.comment("Starting values for players who never saved a style. Players with the 'config' permission can change their own.")
+        b.comment("Starting values for players who never saved a style. "
+                        + "Players with the 'config' permission can change their own.")
                 .push("player_defaults");
         DEFAULT_HIDE_NAMETAG = b
                 .comment("Hide the player's nametag while they have a bubble")
@@ -57,11 +55,40 @@ public class NeoForgeConfigHelper implements IConfigHelper {
         SPEC = b.build();
     }
 
-    @Override public boolean onlyOps()        { return ONLY_OPS.get(); }
-    @Override public int maxBubbles()         { return MAX_BUBBLES.get(); }
-    @Override public int bubbleLifetime()     { return LIFETIME.get(); }
-    @Override public int bubblePadding()      { return PADDING.get(); }
-    @Override public boolean hideNametag()    { return DEFAULT_HIDE_NAMETAG.get(); }
-    @Override public double bubbleOffset()    { return DEFAULT_OFFSET.get(); }
-    @Override public double bubbleSpacing()   { return DEFAULT_SPACING.get(); }
+
+
+    @Override
+    public boolean onlyOps() {
+        return ONLY_OPS.get();
+    }
+
+    @Override
+    public int maxBubbles() {
+        return MAX_BUBBLES.get();
+    }
+
+    @Override
+    public int bubbleLifetime() {
+        return LIFETIME.get();
+    }
+
+    @Override
+    public int bubblePadding() {
+        return PADDING.get();
+    }
+
+    @Override
+    public boolean hideNametag() {
+        return DEFAULT_HIDE_NAMETAG.get();
+    }
+
+    @Override
+    public double bubbleOffset() {
+        return DEFAULT_OFFSET.get();
+    }
+
+    @Override
+    public double bubbleSpacing() {
+        return DEFAULT_SPACING.get();
+    }
 }

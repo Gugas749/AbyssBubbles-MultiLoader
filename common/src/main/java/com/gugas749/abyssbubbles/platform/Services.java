@@ -7,25 +7,22 @@ import com.gugas749.abyssbubbles.platform.services.IPlayerDataHelper;
 
 import java.util.ServiceLoader;
 
-/**
- * Loader-specific implementations, found with Java's ServiceLoader: each loader lists its
- * classes in src/main/resources/META-INF/services/(interface name).
- *
- * Client-only services are in {@link ClientServices}, so a dedicated server never loads them.
- */
 public class Services {
-
-    /** Which loader we're on, is a mod loaded, dev environment... */
     public static final IPlatformHelper PLATFORM = load(IPlatformHelper.class);
 
-    /** The server config values (NeoForge ModConfigSpec / Forge ForgeConfigSpec). */
+    /** NeoForge ModConfigSpec / Forge ForgeConfigSpec */
     public static final IConfigHelper CONFIG = load(IConfigHelper.class);
 
-    /** Where each player's bubble config is saved: data attachment (NeoForge) / persistent NBT (Forge). */
+    /** Data attachment on NeoForge, persistent NBT on Forge */
     public static final IPlayerDataHelper PLAYER_DATA = load(IPlayerDataHelper.class);
 
+
+
+    /** Finds the loader's implementation, listed in META-INF/services/(interface name) */
     public static <T> T load(Class<T> clazz) {
-        final T loadedService = ServiceLoader.load(clazz).findFirst().orElseThrow(() -> new NullPointerException("Failed to load service for " + clazz.getName()));
+        final T loadedService = ServiceLoader.load(clazz)
+                .findFirst()
+                .orElseThrow(() -> new NullPointerException("Failed to load service for " + clazz.getName()));
         Constants.LOG.debug("Loaded {} for service {}", loadedService, clazz);
         return loadedService;
     }

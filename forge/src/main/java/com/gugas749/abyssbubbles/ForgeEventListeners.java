@@ -11,10 +11,9 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** Game events (both sides) → the common code. */
-@Mod.EventBusSubscriber(modid = Constants.MOD_ID) // default bus = FORGE (game events)
+// Default bus = FORGE (game events, both sides)
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID)
 public class ForgeEventListeners {
-
     @SubscribeEvent(priority = EventPriority.LOW, receiveCanceled = true)
     public static void onServerChat(ServerChatEvent event) {
         ChatEvents.onMessage(event.getPlayer(), event.getRawText());
@@ -35,7 +34,7 @@ public class ForgeEventListeners {
         BubbleConfigStorage.onLogin(event.getEntity());
     }
 
-    /** Respawn / End return create a NEW player object — copy the config across (NeoForge: copyOnDeath). */
+    /** Respawn and End return create a new player object, so the config is copied across (NeoForge: copyOnDeath) */
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
         ForgePlayerDataHelper.copy(event.getOriginal(), event.getEntity());

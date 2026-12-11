@@ -8,22 +8,22 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
-/**
- * Forge 1.20.1 has no data attachments: the config is saved in the player's persistent NBT,
- * under the same key as the old Forge-only version (so existing worlds keep their settings).
- * Not kept on death by itself — ForgeEventListeners.onClone calls {@link #copy}.
- */
 public class ForgePlayerDataHelper implements IPlayerDataHelper {
-
+    /** Persistent NBT key, same as the old Forge-only version so existing worlds keep their settings */
     private static final String KEY = "abyssbubbles_config";
+
+
 
     @Override
     public BubbleStyle getBubbleConfig(ServerPlayer player) {
         CompoundTag persistent = player.getPersistentData();
-        if (!persistent.contains(KEY)) return BubbleStyle.createDefault();
+        if (!persistent.contains(KEY)) {
+            return BubbleStyle.createDefault();
+        }
 
         return BubbleStyle.CODEC.parse(NbtOps.INSTANCE, persistent.get(KEY))
-                .resultOrPartial(err -> Constants.LOG.error("[AbyssBubbles] Bad bubble config for {}: {}", player.getScoreboardName(), err))
+                .resultOrPartial(err -> Constants.LOG.error("[AbyssBubbles] Bad bubble config for {}: {}",
+                        player.getScoreboardName(), err))
                 .orElseGet(BubbleStyle::createDefault);
     }
 
@@ -34,7 +34,7 @@ public class ForgePlayerDataHelper implements IPlayerDataHelper {
                 .ifPresent(encoded -> player.getPersistentData().put(KEY, encoded));
     }
 
-    /** Respawn / End return create a NEW player object — copy the saved config across. */
+    /** Persistent NBT is not kept on respawn or End return, so ForgeEventListeners.onClone copies it across */
     public static void copy(Player original, Player clone) {
         CompoundTag oldData = original.getPersistentData();
         if (oldData.contains(KEY)) {

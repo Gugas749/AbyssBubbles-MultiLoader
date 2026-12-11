@@ -6,15 +6,8 @@ import com.gugas749.abyssbubbles.util.Color;
 
 import java.util.UUID;
 
-/**
- * Server → Client: "player X's bubble config is now Y".
- *
- * Sent on both loaders (see BubbleConfigStorage); the client keeps it in ClientBubbleData.
- * Always sends the full style: it's only six small values, so sending just the changed ones
- * wouldn't be worth the extra code.
- */
 public record BubbleConfigSyncPacket(UUID playerUUID, BubbleStyle config) {
-
+    // Always the full style: only six small values, sending just the changed ones isn't worth the extra code
     public static final AbyssPacketCodec<BubbleConfigSyncPacket> CODEC = AbyssPacketCodec.of(
             (buf, pkt) -> {
                 BubbleStyle c = pkt.config();

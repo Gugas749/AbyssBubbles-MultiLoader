@@ -29,12 +29,12 @@ Almost all the code lives in `common`. Each loader module **recompiles the commo
 Minecraft version, so common code must only use APIs that exist (with the same names) in both 1.20.1 and
 1.21.1, and Java 17 syntax. What differs lives in the loader modules:
 
-- **Events** (chat, commands, player tracking, rendering, nametags) — `NeoForgeEventListeners` / `ForgeEventListeners`
+- **Events** (chat, commands, player tracking, rendering, nametags) - `NeoForgeEventListeners` / `ForgeEventListeners`
   (+ the `*ClientEventListeners`), which call into common.
 - **Services** (`platform/Services`, `platform/ClientServices`, registered in `META-INF/services`):
-  - `IConfigHelper` — the server config (`ModConfigSpec` / `ForgeConfigSpec`)
-  - `IPlayerDataHelper` — where each player's bubble config is saved (data attachment / persistent NBT)
-  - `IBubbleRenderHelper` — vertex building and the 1.20.1 billboard flip
+  - `IConfigHelper` - the server config (`ModConfigSpec` / `ForgeConfigSpec`)
+  - `IPlayerDataHelper` - where each player's bubble config is saved (data attachment / persistent NBT)
+  - `IBubbleRenderHelper` - vertex building and the 1.20.1 billboard flip
 - **Networking** goes through AbyssCore's loader-neutral `AbyssNetworking` API, so it's all in common.
 
 ## Building
@@ -55,4 +55,4 @@ There is no Fabric version: AbyssCore, a required dependency, has no Fabric vers
 
 ## License
 
-[BSD 3-Clause License](LICENSE) — © 2026 Gugas749
+[BSD 3-Clause License](LICENSE) - (c) 2026 Gugas749

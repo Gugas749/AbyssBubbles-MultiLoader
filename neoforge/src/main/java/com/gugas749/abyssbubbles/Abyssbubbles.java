@@ -9,14 +9,12 @@ import net.neoforged.fml.config.ModConfig;
 
 @Mod(Constants.MOD_ID)
 public class Abyssbubbles {
-
     public Abyssbubbles(IEventBus modEventBus, ModContainer modContainer) {
         ModAttachments.ATTACHMENT_TYPES.register(modEventBus);
         modContainer.registerConfig(ModConfig.Type.SERVER, NeoForgeConfigHelper.SPEC);
 
         CommonClass.init();
 
-        // NeoForgeEventListeners and NeoForgeClientEventListeners register themselves
-        // through @EventBusSubscriber
+        // NeoForgeEventListeners and NeoForgeClientEventListeners register themselves through @EventBusSubscriber
     }
 }

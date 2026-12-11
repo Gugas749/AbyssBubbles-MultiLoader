@@ -5,9 +5,7 @@ import com.gugas749.abyssbubbles.data.ModAttachments;
 import com.gugas749.abyssbubbles.platform.services.IPlayerDataHelper;
 import net.minecraft.server.level.ServerPlayer;
 
-/** NeoForge: the config is a data attachment on the player (saved with them, copied on death). */
 public class NeoForgePlayerDataHelper implements IPlayerDataHelper {
-
     @Override
     public BubbleStyle getBubbleConfig(ServerPlayer player) {
         return player.getData(ModAttachments.BUBBLE_CONFIG.get());

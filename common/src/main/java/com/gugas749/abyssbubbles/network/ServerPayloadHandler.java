@@ -11,14 +11,12 @@ import net.minecraft.server.level.ServerPlayer;
 import static com.gugas749.abyssbubbles.data.BubbleStyle.*;
 
 public class ServerPayloadHandler {
-
-    /**
-     * The player pressed Save in the settings screen. Never trust the packet: a modified client can
-     * send it without opening the screen, so the permission is checked again and every value is clamped.
-     */
+    /** Never trusts the packet: a modified client can send it without the screen, so recheck permission and clamp */
     public static void handleUpdateBubbleConfig(BubbleConfigUpdatePacket packet, AbyssPacketContext context) {
         context.enqueueWork(() -> {
-            if (!(context.player() instanceof ServerPlayer player)) return;
+            if (!(context.player() instanceof ServerPlayer player)) {
+                return;
+            }
 
             if (!BubblePermissionManager.get(player.server).hasConfig(player.getUUID())) {
                 player.sendSystemMessage(Component.translatable("abyssbubbles.command.no_config_permission"));
@@ -36,7 +34,7 @@ public class ServerPayloadHandler {
             data.setOffset(clamp(packet.offset(), OFFSET_MIN, OFFSET_MAX));
             data.setSpacing(clamp(packet.spacing(), SPACING_MIN, SPACING_MAX));
             data.setHideNametag(packet.hideNametag());
-            // Saves + sends to this player and everyone who can see them
+            // Saves and sends to this player and everyone who can see them
             BubbleConfigStorage.set(player, data);
         });
     }

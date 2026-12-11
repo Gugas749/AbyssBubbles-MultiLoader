@@ -10,10 +10,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.ServerChatEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
-/** Game events (both sides) → the common code. Player clone is handled by the attachment's copyOnDeath. */
+// No clone handler: the attachment's copyOnDeath keeps the config on respawn
 @EventBusSubscriber(modid = Constants.MOD_ID)
 public class NeoForgeEventListeners {
-
     @SubscribeEvent(priority = EventPriority.LOW, receiveCanceled = true)
     public static void onServerChat(ServerChatEvent event) {
         ChatEvents.onMessage(event.getPlayer(), event.getRawText());

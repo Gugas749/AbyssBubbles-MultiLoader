@@ -16,46 +16,30 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-/**
- * /bubble screen
- * /bubble grant usage <player>
- * /bubble grant config <player>
- * /bubble revoke usage <player>
- * /bubble revoke config <player>
- *
- * Command guard uses AbyssCore's AbyssPermissionHandler (MODERATOR level).
- * Per-player bubble usage/config flags stay in BubblePermissionManager (bubble-specific state).
- */
 public class ABBubbleCommands {
-
+    /** /bubble screen, /bubble grant|revoke usage|config (player). Grant and revoke need MODERATOR */
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(
-            Commands.literal("bubble")
+        dispatcher.register(Commands.literal("bubble")
                 .then(Commands.literal("screen")
-                    .executes(ABBubbleCommands::executeScreen))
-
+                        .executes(ABBubbleCommands::executeScreen))
                 .then(Commands.literal("grant")
                         .requires(src -> AbyssPermissionHandler.sourceHas(src, AbyssPermissionLevel.MODERATOR))
-
                         .then(Commands.literal("usage")
-                        .then(Commands.argument("player", EntityArgument.player())
-                            .executes(ctx -> executeGrantUsage(ctx, EntityArgument.getPlayer(ctx, "player")))))
-                    .then(Commands.literal("config")
-                        .then(Commands.argument("player", EntityArgument.player())
-                            .executes(ctx -> executeGrantConfig(ctx, EntityArgument.getPlayer(ctx, "player"))))))
-
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> executeGrantUsage(ctx, EntityArgument.getPlayer(ctx, "player")))))
+                        .then(Commands.literal("config")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> executeGrantConfig(ctx, EntityArgument.getPlayer(ctx, "player"))))))
                 .then(Commands.literal("revoke")
                         .requires(src -> AbyssPermissionHandler.sourceHas(src, AbyssPermissionLevel.MODERATOR))
-
                         .then(Commands.literal("usage")
-                        .then(Commands.argument("player", EntityArgument.player())
-                            .executes(ctx -> executeRevokeUsage(ctx, EntityArgument.getPlayer(ctx, "player")))))
-                    .then(Commands.literal("config")
-                        .then(Commands.argument("player", EntityArgument.player())
-                            .executes(ctx -> executeRevokeConfig(ctx, EntityArgument.getPlayer(ctx, "player"))))))
-        );
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> executeRevokeUsage(ctx, EntityArgument.getPlayer(ctx, "player")))))
+                        .then(Commands.literal("config")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> executeRevokeConfig(ctx, EntityArgument.getPlayer(ctx, "player")))))));
 
-        Constants.LOG.info("[AbyssBubbles] Registered: /bubble screen | grant|revoke <usage|config> <player>");
+        Constants.LOG.debug("[AbyssBubbles] Registered: /bubble screen | grant|revoke <usage|config> <player>");
     }
 
     private static int executeScreen(CommandContext<CommandSourceStack> ctx) {
@@ -65,6 +49,7 @@ public class ABBubbleCommands {
                 player.sendSystemMessage(Component.translatable("abyssbubbles.command.no_config_permission"));
                 return 0;
             }
+
             BubbleStyle data = BubbleConfigStorage.get(player);
             ModNetwork.CHANNEL.sendToPlayer(player, new OpenBubbleScreenPacket(
                     data.getBgColor(), data.getBorderColor(), data.getTextColor(),
@@ -80,8 +65,8 @@ public class ABBubbleCommands {
         try {
             BubblePermissionManager.get(ctx.getSource().getServer()).grantUsage(target);
             target.sendSystemMessage(Component.translatable("abyssbubbles.command.usage_granted"));
-            ctx.getSource().sendSuccess(
-                () -> Component.translatable("abyssbubbles.command.usage_granted_staff", target.getName().getString()), true);
+            ctx.getSource().sendSuccess(() -> Component.translatable(
+                    "abyssbubbles.command.usage_granted_staff", target.getName().getString()), true);
             return 1;
         } catch (Exception e) {
             ctx.getSource().sendFailure(Component.translatable("abyssbubbles.command.player_not_found"));
@@ -93,8 +78,8 @@ public class ABBubbleCommands {
         try {
             BubblePermissionManager.get(ctx.getSource().getServer()).grantConfig(target);
             target.sendSystemMessage(Component.translatable("abyssbubbles.command.config_granted"));
-            ctx.getSource().sendSuccess(
-                () -> Component.translatable("abyssbubbles.command.config_granted_staff", target.getName().getString()), true);
+            ctx.getSource().sendSuccess(() -> Component.translatable(
+                    "abyssbubbles.command.config_granted_staff", target.getName().getString()), true);
             return 1;
         } catch (Exception e) {
             ctx.getSource().sendFailure(Component.translatable("abyssbubbles.command.player_not_found"));
@@ -106,8 +91,8 @@ public class ABBubbleCommands {
         try {
             BubblePermissionManager.get(ctx.getSource().getServer()).revokeUsage(target);
             target.sendSystemMessage(Component.translatable("abyssbubbles.command.usage_revoked"));
-            ctx.getSource().sendSuccess(
-                () -> Component.translatable("abyssbubbles.command.usage_revoked_staff", target.getName().getString()), true);
+            ctx.getSource().sendSuccess(() -> Component.translatable(
+                    "abyssbubbles.command.usage_revoked_staff", target.getName().getString()), true);
             return 1;
         } catch (Exception e) {
             ctx.getSource().sendFailure(Component.translatable("abyssbubbles.command.player_not_found"));
@@ -119,8 +104,8 @@ public class ABBubbleCommands {
         try {
             BubblePermissionManager.get(ctx.getSource().getServer()).revokeConfig(target);
             target.sendSystemMessage(Component.translatable("abyssbubbles.command.config_revoked"));
-            ctx.getSource().sendSuccess(
-                () -> Component.translatable("abyssbubbles.command.config_revoked_staff", target.getName().getString()), true);
+            ctx.getSource().sendSuccess(() -> Component.translatable(
+                    "abyssbubbles.command.config_revoked_staff", target.getName().getString()), true);
             return 1;
         } catch (Exception e) {
             ctx.getSource().sendFailure(Component.translatable("abyssbubbles.command.player_not_found"));

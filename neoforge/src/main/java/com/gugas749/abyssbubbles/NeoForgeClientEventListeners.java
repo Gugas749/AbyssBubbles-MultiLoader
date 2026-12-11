@@ -12,13 +12,9 @@ import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
 import net.neoforged.neoforge.common.util.TriState;
 
-/**
- * Client game events → the common code.
- * value = Dist.CLIENT: these are client classes, a dedicated server must never load this subscriber.
- */
+// Dist.CLIENT: these are client classes, a dedicated server must never load this subscriber
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class NeoForgeClientEventListeners {
-
     @SubscribeEvent
     public static void onRenderLiving(RenderLivingEvent.Post<?, ?> event) {
         if (event.getEntity() instanceof Player player) {

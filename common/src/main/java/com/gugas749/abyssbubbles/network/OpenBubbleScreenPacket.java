@@ -3,7 +3,6 @@ package com.gugas749.abyssbubbles.network;
 import com.gugas749.abysscore.api.network.AbyssPacketCodec;
 import com.gugas749.abyssbubbles.util.Color;
 
-/** Server → Client: open the bubble config screen, pre-filled with the player's current settings. */
 public record OpenBubbleScreenPacket(
         Color bgColor,
         Color borderColor,
@@ -12,7 +11,6 @@ public record OpenBubbleScreenPacket(
         double spacing,
         boolean hideNametag
 ) {
-
     public static final AbyssPacketCodec<OpenBubbleScreenPacket> CODEC = AbyssPacketCodec.of(
             (buf, pkt) -> {
                 Color.write(buf, pkt.bgColor());
@@ -31,6 +29,4 @@ public record OpenBubbleScreenPacket(
                     buf.readBoolean()
             )
     );
-    // The handler moved to ClientPayloadHandler.handleOpenScreen (a client-only class),
-    // so this record no longer references client code at all.
 }

@@ -11,13 +11,9 @@ import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/**
- * Client game events → the common code.
- * value = Dist.CLIENT: these are client classes, a dedicated server must never load this subscriber.
- */
+// Dist.CLIENT: these are client classes, a dedicated server must never load this subscriber
 @Mod.EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class ForgeClientEventListeners {
-
     @SubscribeEvent
     public static void onRenderPlayer(RenderPlayerEvent.Post event) {
         BubbleRenderer.render(event.getEntity(), event.getPoseStack(), event.getMultiBufferSource());
@@ -26,7 +22,8 @@ public class ForgeClientEventListeners {
     @SubscribeEvent
     public static void onNametagRender(RenderNameTagEvent event) {
         if (NametagVisibility.shouldHide(event.getEntity())) {
-            event.setResult(Event.Result.DENY);  // Forge 1.20.1: DENY = never render the nametag
+            // Forge 1.20.1: DENY = never render the nametag
+            event.setResult(Event.Result.DENY);
         }
     }
 
